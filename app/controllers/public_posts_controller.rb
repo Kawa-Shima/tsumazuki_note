@@ -11,7 +11,7 @@ class PublicPostsController < ApplicationController
                     .order(:name)
                     .pluck(:name)
   end
-  
+
 
   def show
      @posts = Post.where(is_public: true)

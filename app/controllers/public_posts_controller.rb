@@ -2,8 +2,16 @@ class PublicPostsController < ApplicationController
   before_action :authenticate_user!
 
   def index
-    @posts = Post.where(is_public: true)
+    @q = Post.where(is_public: true).ransack(params[:q])
+    @posts = @q.result(distinct: true)
+
+    @tag_names = Tag.joins(:posts)
+                    .where(posts: { is_public: true })
+                    .distinct
+                    .order(:name)
+                    .pluck(:name)
   end
+
 
   def show
      @posts = Post.where(is_public: true)

@@ -2,6 +2,7 @@
 
 <p>ユーザー名 ：<%= current_user.username %></p>
 <p>メールアドレス：<%= current_user.email %></p>
+<p>つまずきの件数：<%= @posts_count %></p>
 
 <div class="d-flex gap-2 flex-wrap">
   <%= link_to "つまずきを記録", new_post_path, class: "btn btn-primary" %>

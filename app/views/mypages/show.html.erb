@@ -3,6 +3,18 @@
 <p>ユーザー名 ：<%= current_user.username %></p>
 <p>メールアドレス：<%= current_user.email %></p>
 <p>つまずきの件数：<%= @posts_count %></p>
+<p>つまずきの件数（カテゴリ別）</p>
+ 
+  <div class="d-flex rounded overflow-hidden mb-3">
+    <% @posts_count_category.each do |category, count| %>
+      <div class="text-center text-truncate py-1 <%= cycle('bg-primary text-white', 'bg-success text-white', 'bg-warning text-dark', name: 'category_chart') %>"
+           style="flex: <%= count %>; min-width: 0;"
+           title="<%= category %> <%= count %>件">
+       <%= category %> <%= count %>件
+      </div>
+    <% end %>
+  </div>
+
 
 <div class="d-flex gap-2 flex-wrap">
   <%= link_to "つまずきを記録", new_post_path, class: "btn btn-primary" %>

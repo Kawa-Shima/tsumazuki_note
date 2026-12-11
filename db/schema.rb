@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_094131) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_105532) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -34,6 +34,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_094131) do
     t.datetime "updated_at", null: false
     t.integer "category"
     t.boolean "is_public", default: false, null: false
+    t.bigint "best_answer_id"
+    t.index ["best_answer_id"], name: "index_posts_on_best_answer_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -70,6 +72,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_094131) do
 
   add_foreign_key "post_tags", "posts"
   add_foreign_key "post_tags", "tags"
+  add_foreign_key "posts", "solutions", column: "best_answer_id", on_delete: :nullify
   add_foreign_key "posts", "users"
   add_foreign_key "solutions", "posts"
   add_foreign_key "solutions", "users"

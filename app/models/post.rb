@@ -1,10 +1,12 @@
 class Post < ApplicationRecord
   belongs_to :user
+  belongs_to :best_answer, class_name: "Solution", optional: true
   has_many :post_tags, dependent: :destroy
   has_many :tags, through: :post_tags
   has_many :solutions, dependent: :destroy
   validates :title, presence: true
   validates :content, presence: true
+  validate :best_answer_belongs_to_post
   enum :status, { unresolved: 0, resolved: 1 }
   enum :category, { ruby: 0, rails: 1, html: 2, css: 3, javascript: 4, git: 5, docker: 6, other: 7 }
   attr_accessor :tag_names
@@ -26,4 +28,11 @@ class Post < ApplicationRecord
   def self.ransackable_associations(_auth_object = nil)
     %w[tags]
   end
+
+private
+   def best_answer_belongs_to_post
+      if best_answer.present? && best_answer.post_id != id
+        errors.add(:best_answer, "はこの投稿に属していません。")
+      end
+    end
 end

@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resources :posts, only: [ :new, :create, :index, :show, :edit, :update, :destroy ] do
+    patch :select_best_answer, on: :member
     resources :solutions, only: [ :new, :create, :edit, :update, :destroy ]
   end
 

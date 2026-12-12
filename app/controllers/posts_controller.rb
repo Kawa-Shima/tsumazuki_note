@@ -49,6 +49,16 @@ class PostsController < ApplicationController
     redirect_to posts_path, notice: "投稿が削除されました。"
   end
 
+  def select_best_answer
+    @post = current_user.posts.find(params[:id])
+    @solution = @post.solutions.find(params[:solution_id])
+    if @post.update(best_answer: @solution)
+      redirect_to post_path(@post), notice: "ベストアンサーが選択されました。", status: :see_other
+    else
+      redirect_to post_path(@post), alert: "ベストアンサーの選択に失敗しました。", status: :see_other
+    end
+  end
+
   private
   def post_params
     params.require(:post).permit(:title, :content, :date, :category, :tag_names, :status, :is_public)
